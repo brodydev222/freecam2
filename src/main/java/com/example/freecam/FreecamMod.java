@@ -61,18 +61,17 @@ public class FreecamMod implements ClientModInitializer {
         cam = null;
     }
 
-    private static void tickCamera(MinecraftClient mc) {
+        private static void tickCamera(MinecraftClient mc) {
         if (mc.player == null || mc.world == null || cam == null) {
             if (active) { active = false; mc.chunkCullingEnabled = true; }
             return;
         }
+        // Save the camera's current spot as "previous" so the game can smooth motion.
+        cam.refreshPositionAndAngles(cam.getX(), cam.getY(), cam.getZ(), cam.getYaw(), cam.getPitch());
+
         // Mouse look rotates the real player; mirror it to the camera.
-        cam.prevYaw = cam.getYaw();
-        cam.prevPitch = cam.getPitch();
         cam.setYaw(mc.player.getYaw());
         cam.setPitch(mc.player.getPitch());
-        cam.prevHeadYaw = cam.headYaw;
-        cam.headYaw = cam.getYaw();
 
         if (mc.currentScreen != null) return;
 
@@ -91,10 +90,6 @@ public class FreecamMod implements ClientModInitializer {
         double speed = SPEED * (mc.options.sprintKey.isPressed() ? SPRINT_MULT : 1.0);
         if (move.lengthSquared() > 0) move = move.normalize().multiply(speed);
 
-        Entity e = cam;
-        e.prevX = e.lastRenderX = e.getX();
-        e.prevY = e.lastRenderY = e.getY();
-        e.prevZ = e.lastRenderZ = e.getZ();
-        e.setPosition(e.getX() + move.x, e.getY() + move.y, e.getZ() + move.z);
+        cam.setPosition(cam.getX() + move.x, cam.getY() + move.y, cam.getZ() + move.z);
     }
 }
