@@ -8,6 +8,8 @@ import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.network.OtherClientPlayerEntity;
 import net.minecraft.entity.Entity;
 import net.minecraft.text.Text;
+import net.minecraft.client.util.InputUtil;
+import net.minecraft.util.Identifier;
 import net.minecraft.util.math.Vec3d;
 import org.lwjgl.glfw.GLFW;
 
@@ -22,9 +24,10 @@ public class FreecamMod implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+                KeyBinding.Category category = KeyBinding.Category.create(
+                Identifier.of("freecam_underground", "main"));
         toggleKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.freecam.toggle", GLFW.GLFW_KEY_G, "category.freecam"));
-
+                "key.freecam.toggle", InputUtil.Type.KEYSYM, GLFW.GLFW_KEY_G, category));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (toggleKey.wasPressed()) {
                 if (active) disable(client); else enable(client);
