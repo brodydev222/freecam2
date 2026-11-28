@@ -4,7 +4,6 @@ import com.example.freecam.FreecamMod;
 import net.minecraft.client.input.Input;
 import net.minecraft.client.input.KeyboardInput;
 import net.minecraft.util.PlayerInput;
-import net.minecraft.util.math.Vec2f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -17,7 +16,8 @@ public abstract class KeyboardInputMixin extends Input {
     private void freecam$blockMovement(CallbackInfo ci) {
         if (FreecamMod.active) {
             this.playerInput = PlayerInput.DEFAULT;
-            this.movementVector = Vec2f.ZERO;
+            this.movementForward = 0.0f;
+            this.movementSideways = 0.0f;
         }
     }
 }
