@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "freecam_underground",
+  "version": "1.0.0",
+  "name": "Freecam Underground",
+  "description": "Toggle a no-clip free camera. Fly through rock and look around underground.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.example.freecam.FreecamMod"]
+  },
+  "mixins": ["freecam.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "fabric-api": "*"
+  }
+}
